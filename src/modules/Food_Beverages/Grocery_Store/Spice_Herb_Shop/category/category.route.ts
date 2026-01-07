@@ -1,0 +1,12 @@
+import express from "express";
+import * as categoryController from "./category.controller";
+
+const router = express.Router();
+
+router.post("/", categoryController.createCategory);
+router.get("/", categoryController.getAllCategories);
+router.get("/:id", categoryController.getCategoryById);
+router.put("/:id", categoryController.updateCategory);
+router.delete("/:id", categoryController.deleteCategory);
+
+export const CategoryRoutes = router;

@@ -1,28 +1,27 @@
-// src/app.ts
 import express, { Application } from "express";
 import dotenv from "dotenv";
-import { UserRoutes } from "./modules/user/user.routes";
+import routes from "./routers";
 import { applyGlobalMiddleware, globalErrorHandler } from "./middlewares";
 
 dotenv.config();
 
 const app: Application = express();
 
-// Apply all global middleware
+// Global middleware
 applyGlobalMiddleware(app);
 
-// Routes
-app.use("/api/users", UserRoutes);
+// All API routes
+app.use("/api", routes);
 
-// Health check
-app.get("/api/health", (_req, res) => {
+// home
+app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
     message: "API is running 🚀",
   });
 });
 
-// Global error handler (MUST be last)
+// Global error handler (ALWAYS LAST)
 app.use(globalErrorHandler);
 
 export default app;
