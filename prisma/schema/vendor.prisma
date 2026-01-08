@@ -1,0 +1,10 @@
+model Vendor {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  shopName    String
+  description String?
+  address     String
+
+  user        User     @relation(fields: [userId], references: [id])
+  products    Product[]
+}
